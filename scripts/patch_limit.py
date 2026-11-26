@@ -5,8 +5,9 @@ PATCHES = [
     (0x341bed4, bytes([0x77, 0x04]), bytes([0x90, 0x90]), "NOP ja (render1)"),
     (0x342dbaf, bytes([0x8a, 0x82, 0xf8, 0x00, 0x00, 0x00]), bytes([0x31, 0xc0, 0x90, 0x90, 0x90, 0x90]), "xor al,al skip limit (render2)"),
     (0x342dd20, bytes([0x0f, 0x85, 0xe3, 0x00, 0x00, 0x00]), bytes([0xe9, 0xe4, 0x00, 0x00, 0x00, 0x90]), "jmp skip limit msg (render2)"),
-    (0x13781458, b'Sorry, you can only add {maxNumAccounts, number} accounts.', b'\x00' * 58, "empty Sorry message (copy 1)"),
-    (0x14a1aecf, b'Sorry, you can only add {maxNumAccounts, number} accounts.', b'\x00' * 58, "empty Sorry message (copy 2)"),
+    (0x342dc59, bytes([0x49, 0x8b, 0x5f, 0x40]), bytes([0x48, 0x31, 0xdb, 0x90]), "xor rbx,rbx (force not-at-limit)"),
+    (0x13781458, b'Sorry, you can only add {maxNumAccounts, number} accounts.', b' ' * 58, "spaces Sorry message (copy 1)"),
+    (0x14a1aecf, b'Sorry, you can only add {maxNumAccounts, number} accounts.', b' ' * 58, "spaces Sorry message (copy 2)"),
 ]
 
 def find_binary():
